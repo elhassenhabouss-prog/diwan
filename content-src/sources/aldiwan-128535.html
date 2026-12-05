@@ -1,0 +1,611 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+        <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="csrf-token" content="WcWhoXPUqOwEVcd8fDK6Mzhxz9HM6T5ibxw6aXfa">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#5f544f">
+    <meta name="color-scheme" content="light">
+    <style data-initial-page-colors>
+        :root{color-scheme:light;background:#fff}
+        html,body{min-height:100%;margin:0;background:#fff;color:#231b18}
+        html[data-theme="dark"]{color-scheme:dark;background:#100a07}
+        html[data-theme="dark"] body{background:#100a07;color:#e1dcd8}
+    </style>
+    <script data-cfasync="false">
+    document.documentElement.removeAttribute('data-theme');
+</script>
+    <script type="95e8dc42a13be34be9baab36-text/javascript">
+        
+    window.__APP_BASE_URL__ = "https:\/\/www.aldiwan.net";
+</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFNYBZLS72" type="95e8dc42a13be34be9baab36-text/javascript"></script>
+<script type="95e8dc42a13be34be9baab36-text/javascript">
+(function (window, document) {
+    'use strict';
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+    var allowedEvents = ['login', 'sign_up', 'search', 'audio_start', 'share', 'community_post_publish', 'bayan_message_sent'];
+    var allowedParameters = ['method', 'content_type', 'item_id', 'source'];
+
+    window.aldiwanAnalyticsEvent = function (eventName, parameters) {
+        if (allowedEvents.indexOf(eventName) === -1) return;
+
+        var safeParameters = {};
+        parameters = parameters && typeof parameters === 'object' ? parameters : {};
+        allowedParameters.forEach(function (key) {
+            if (typeof parameters[key] === 'string' || typeof parameters[key] === 'number') {
+                safeParameters[key] = String(parameters[key]).slice(0, 80);
+            }
+        });
+
+        window.gtag('event', eventName, safeParameters);
+    };
+
+    window.gtag('js', new Date());
+    window.gtag('config', "G-LFNYBZLS72", {
+        anonymize_ip: true,
+        send_page_view: true
+    });
+
+    var playedAudio = [];
+    document.addEventListener('play', function (event) {
+        var audio = event.target;
+        if (!audio || audio.tagName !== 'AUDIO' || playedAudio.indexOf(audio) !== -1) return;
+        playedAudio.push(audio);
+
+        var itemId = audio.getAttribute('data-poem-id') || '';
+        if (!itemId) {
+            var match = window.location.pathname.match(/poem(\d+)\.html/i);
+            itemId = match ? match[1] : '';
+        }
+
+        window.aldiwanAnalyticsEvent('audio_start', {
+            content_type: 'poem_audio',
+            item_id: itemId,
+            source: 'web'
+        });
+    }, true);
+
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        var button = target.closest('[data-share-action], [data-community-share], [data-share-url], [data-poem-action="share"], [data-reference-quote-share]');
+        if (!button) return;
+
+        window.aldiwanAnalyticsEvent('share', {
+            method: button.getAttribute('data-share-action') || 'web',
+            content_type: button.getAttribute('data-content-type') || 'content',
+            item_id: button.getAttribute('data-post') || button.getAttribute('data-item-id') || '',
+            source: 'web'
+        });
+    });
+
+    document.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!form || form.tagName !== 'FORM' || form.hasAttribute('data-search-form')) return;
+
+        var action = form.getAttribute('action') || '';
+        if (action.indexOf('/search.php') === -1) return;
+
+        window.aldiwanAnalyticsEvent('search', {
+            content_type: 'site',
+            source: 'header'
+        });
+    });
+
+    })(window, document);
+</script>
+
+        <title>حي الربوع من الكثيب الابلق - محمد ولد أحمد يوره - الديوان</title>
+
+            <link rel="preconnect" href="https://aldiwancdn.net" crossorigin>
+        <link rel="dns-prefetch" href="https://aldiwancdn.net">
+    
+    <link rel="preload" as="font" type="font/woff2" href="https://aldiwancdn.net/v35/assets/fonts/plex-400.woff2?v=cors-20260912" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="https://aldiwancdn.net/v35/assets/fonts/bootstrap-icons.subset.woff2?v=cors-20260912" crossorigin>
+    <link rel="preload" as="image" href="https://aldiwancdn.net/v35/assets/img/logo.svg" type="image/svg+xml" fetchpriority="high">
+        <style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(https://aldiwancdn.net/v35/assets/fonts/amiri-400.woff2?v=cors-20260912) format('woff2'),url(https://aldiwancdn.net/v35/assets/vendor/google/s/amiri/v30/J7aRnpd8CGxBHqUp.ttf?v=cors-20260912) format('truetype')}@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(https://aldiwancdn.net/v35/assets/fonts/amiri-700.woff2?v=cors-20260912) format('woff2'),url(https://aldiwancdn.net/v35/assets/vendor/google/s/amiri/v30/J7acnpd8CGxBHp2VkZY4.ttf?v=cors-20260912) format('truetype')}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:300;font-display:swap;src:url(https://aldiwancdn.net/v35/assets/fonts/plex-300.woff2?v=cors-20260912) format('woff2'),url(https://aldiwancdn.net/v35/assets/vendor/google/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOW_tCT.ttf?v=cors-20260912) format('truetype')}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(https://aldiwancdn.net/v35/assets/fonts/plex-400.woff2?v=cors-20260912) format('woff2'),url(https://aldiwancdn.net/v35/assets/vendor/google/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6bs6.ttf?v=cors-20260912) format('truetype')}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(https://aldiwancdn.net/v35/assets/fonts/plex-500.woff2?v=cors-20260912) format('woff2'),url(https://aldiwancdn.net/v35/assets/vendor/google/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_9CT.ttf?v=cors-20260912) format('truetype')}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(https://aldiwancdn.net/v35/assets/fonts/plex-600.woff2?v=cors-20260912) format('woff2'),url(https://aldiwancdn.net/v35/assets/vendor/google/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-NCT.ttf?v=cors-20260912) format('truetype')}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(https://aldiwancdn.net/v35/assets/fonts/plex-700.woff2?v=cors-20260912) format('woff2'),url(https://aldiwancdn.net/v35/assets/vendor/google/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-dCT.ttf?v=cors-20260912) format('truetype')}</style>
+    <link rel="stylesheet" href="https://aldiwancdn.net/v35/assets/css/bootstrap.rtl.bundle.css?id=6c440cdc1331965fa23a77b8848e55f6">
+    <link rel="stylesheet" href="https://aldiwancdn.net/v35/assets/css/icons.bundle.css?id=3155191765d01f30cee226024989cc47">
+            <link rel="stylesheet" href="https://aldiwancdn.net/css/all.min.css?v=2">
+    <link rel="stylesheet" href="https://aldiwancdn.net/v35/assets/css/site.bundle.css?id=c72d059299e98a1af96f0580705995cc">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="https://aldiwancdn.net/apple-touch-icon.png?v=vMQNoGQg3x">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://aldiwancdn.net/favicon-32x32.png?v=vMQNoGQg3x">
+    <link rel="shortcut icon" href="https://aldiwancdn.net/favicon.ico?v=vMQNoGQg3x">
+    <meta name="apple-mobile-web-app-title" content="الديوان">
+    <meta name="application-name" content="الديوان">
+    <meta name="msapplication-TileColor" content="#4b433d">
+
+    <meta name="description" content="حي الربوع من الكثيب الابلق بين المنار وبين ذات الاينق عبث الزمان برسها فكأنها خط المداد على حواشي المهرق ما هي أول منزل متقادم هاج">
+<meta name="author" content="محمد ولد أحمد يوره">
+<meta name="abstract" content=" قصيدة حي الربوع من الكثيب الابلق للشاعر محمد ولد أحمد يوره كتبها الشاعر في موريتانيا وهي قصيدة عامة من بحر الكامل وعدد أبياتها 15 ">
+<meta name="copyright" content="محمد ولد أحمد يوره">
+<link rel="canonical" href="https://www.aldiwan.net/poem128535.html">
+<link rel="alternate" hreflang="ar" href="https://www.aldiwan.net/poem128535.html">
+<link rel="alternate" type="application/rss+xml" title="خلاصة RSS" href="https://www.aldiwan.net/rss.xml">
+<meta property="og:site_name" content="الديوان">
+<meta property="og:title" content="حي الربوع من الكثيب الابلق - محمد ولد أحمد يوره - الديوان">
+<meta property="og:type" content="article">
+<meta property="og:description" content="حي الربوع من الكثيب الابلق بين المنار وبين ذات الاينق عبث الزمان برسها فكأنها خط المداد على حواشي المهرق ما هي أول منزل متقادم هاج">
+<meta property="og:image" content="https://aldiwancdn.net/images/cat_images/av_8831f1616c2ca4825402d77353a8a75b.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="200">
+<meta property="og:image:height" content="200">
+<meta property="og:url" content="https://www.aldiwan.net/poem128535.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@AldiwanNet">
+<meta name="twitter:creator" content="@AldiwanNet">
+<meta name="twitter:title" content="حي الربوع من الكثيب الابلق - محمد ولد أحمد يوره - الديوان">
+<meta name="twitter:description" content="حي الربوع من الكثيب الابلق بين المنار وبين ذات الاينق عبث الزمان برسها فكأنها خط المداد على حواشي المهرق ما هي أول منزل متقادم هاج">
+<meta name="twitter:image" content="https://aldiwancdn.net/images/cat_images/av_8831f1616c2ca4825402d77353a8a75b.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"موريتانيا","item":"https://www.aldiwan.net/cat-poets-mauritania"},{"@type":"ListItem","position":2,"name":"محمد ولد أحمد يوره","item":"https://www.aldiwan.net/cat-poet-Mohammed-Youra"},{"@type":"ListItem","position":3,"name":"حي الربوع من الكثيب الابلق"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"الديوان","alternateName":"مؤسسة الديوان","url":"https://www.aldiwan.net","inLanguage":"ar","publisher":{"@type":"Organization","name":"مؤسسة الديوان","url":"https://www.aldiwan.net","logo":{"@type":"ImageObject","url":"https://aldiwancdn.net/images/aldiwan-share-default.webp"}},"potentialAction":{"@type":"SearchAction","target":"https://www.aldiwan.net/search.php?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+        </head>
+<body class="poem-page is-sticky" data-web-page="" data-authenticated="0">
+    <header class="site-header" id="site-header">
+        <nav class="navbar site-container site-navbar" aria-label="التنقل الرئيسي">
+            <a class="navbar-brand m-0" href="https://www.aldiwan.net" aria-label="الديوان - الرئيسية">
+                <img class="brand-logo" src="https://aldiwancdn.net/v35/assets/img/logo.svg" alt="الديوان" width="117" height="70" loading="eager" decoding="async" fetchpriority="high">
+                            </a>
+
+            <ul class="navbar-nav desktop-nav d-none d-xl-flex flex-row align-items-center mx-auto">
+                <li class="nav-item"><a class="nav-link" href="https://www.aldiwan.net">الرئيسية</a></li>
+                <li class="nav-item nav-item-has-menu">
+                    <button class="nav-link nav-toggle" type="button" aria-expanded="false"><span>الشعراء</span><i class="bi bi-chevron-down"></i></button>
+                    <div class="nav-dropdown" role="menu">
+                        <a href="https://www.aldiwan.net/poets-countries">شعراء الدول</a>
+                        <a href="https://www.aldiwan.net/poets-antiquity">شعراء العصور</a>
+                        <a href="https://www.aldiwan.net/community">شعراء مجتمع الديوان</a>
+                        <a href="https://www.aldiwan.net/authers-2">شاعرات</a>
+                        <a href="https://www.aldiwan.net/authers-1">شعراء</a>
+                        <a href="https://www.aldiwan.net/Poets-Authors">كل الشعراء والمؤلفين</a>
+                    </div>
+                </li>
+                <li class="nav-item nav-item-has-menu">
+                    <button class="nav-link nav-toggle" type="button" aria-expanded="false"><span>القصائد</span><i class="bi bi-chevron-down"></i></button>
+                    <div class="nav-dropdown" role="menu">
+                        <a href="https://www.aldiwan.net/Poem-topics">حسب الموضوع</a>
+                        <a href="https://www.aldiwan.net/qwafy">حسب القافية</a>
+                        <a href="https://www.aldiwan.net/poets-seas">حسب البحر</a>
+                        <a href="https://www.aldiwan.net/audio-poems"><i class="bi bi-headphones" aria-hidden="true"></i> القصائد الصوتية</a>
+                    </div>
+                </li>
+                <li class="nav-item nav-item-has-menu">
+                    <button class="nav-link nav-toggle" type="button" aria-expanded="false"><span>الاقتباسات</span><i class="bi bi-chevron-down"></i></button>
+                    <div class="nav-dropdown" role="menu">
+                        <a href="https://www.aldiwan.net/Quote-Topics">موضوعات الاقتباسات</a>
+                        <a href="https://www.aldiwan.net/quotes.html">جميع الاقتباسات</a>
+                    </div>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="https://www.aldiwan.net/lexicon">المعجم الشعري</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.aldiwan.net/community-feed">مجتمع الديوان <span class="nav-new">جديد</span></a></li>
+            </ul>
+
+                            <div class="header-actions d-none d-xl-flex align-items-center gap-3">
+                    <button class="desktop-search-btn" id="desktopSearchToggle" type="button" data-header-search-toggle aria-label="فتح البحث" aria-expanded="false" aria-controls="mobileSearchPanel"><i class="bi bi-search"></i></button>
+                    <a class="auth-link" href="https://www.aldiwan.net/login">تسجيل دخول</a>
+                    <a class="join-link" href="https://www.aldiwan.net/register">انضم إلينا</a>
+                </div>
+            
+            <div class="mobile-header-actions d-xl-none" role="group" aria-label="أدوات الجوال">
+                                <button class="mobile-search-btn" id="mobileSearchToggle" type="button" data-header-search-toggle aria-label="فتح البحث" aria-expanded="false" aria-controls="mobileSearchPanel"><i class="bi bi-search"></i></button>
+                <button class="mobile-menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="فتح القائمة"><i class="bi bi-list"></i></button>
+            </div>
+        </nav>
+        <div class="mobile-search-panel" id="mobileSearchPanel" aria-hidden="true">
+            <div class="site-container">
+                <form class="mobile-search-form" role="search" action="https://www.aldiwan.net/search.php" method="get">
+                    <label class="visually-hidden" for="v35-mobile-search">ابحث في الديوان</label>
+                    <input id="v35-mobile-search" name="q" type="search" placeholder="ابحث عن قصيدة، شاعر، بيت شعر..." autocomplete="off">
+                    <button type="submit" aria-label="تنفيذ البحث"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <div class="offcanvas offcanvas-end offcanvas-dark mobile-nav-panel" role="dialog" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <h2 class="visually-hidden" id="mobileNavLabel">القائمة</h2>
+    <button type="button" class="mobile-nav-close" data-bs-dismiss="offcanvas" aria-label="إغلاق القائمة">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+
+    <div class="offcanvas-body mobile-nav-body">
+        <nav class="mobile-nav" aria-label="التنقل للجوال">
+            <a class="nav-link" href="https://www.aldiwan.net"><span>الرئيسية</span></a>
+
+            <button class="mobile-accordion-link" type="button" data-bs-toggle="collapse" data-bs-target="#mobilePoetsMenu" aria-expanded="false" aria-controls="mobilePoetsMenu">
+                <span>الشعراء</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="collapse mobile-submenu" id="mobilePoetsMenu">
+                <a class="nav-link" href="https://www.aldiwan.net/poets-countries">شعراء الدول</a>
+                <a class="nav-link" href="https://www.aldiwan.net/poets-antiquity">شعراء العصور</a>
+                <a class="nav-link" href="https://www.aldiwan.net/community">شعراء مجتمع الديوان</a>
+                <a class="nav-link" href="https://www.aldiwan.net/authers-2">شاعرات</a>
+                <a class="nav-link" href="https://www.aldiwan.net/authers-1">شعراء</a>
+                <a class="nav-link" href="https://www.aldiwan.net/Poets-Authors">كل الشعراء والمؤلفين</a>
+            </div>
+
+            <button class="mobile-accordion-link" type="button" data-bs-toggle="collapse" data-bs-target="#mobilePoemsMenu" aria-expanded="false" aria-controls="mobilePoemsMenu">
+                <span>القصائد</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="collapse mobile-submenu" id="mobilePoemsMenu">
+                <a class="nav-link" href="https://www.aldiwan.net/Poem-topics">حسب الموضوع</a>
+                <a class="nav-link" href="https://www.aldiwan.net/qwafy">حسب القافية</a>
+                <a class="nav-link" href="https://www.aldiwan.net/poets-seas">حسب البحر</a>
+                <a class="nav-link" href="https://www.aldiwan.net/audio-poems"><i class="bi bi-headphones" aria-hidden="true"></i> القصائد الصوتية</a>
+            </div>
+
+            <button class="mobile-accordion-link" type="button" data-bs-toggle="collapse" data-bs-target="#mobileQuotesMenu" aria-expanded="false" aria-controls="mobileQuotesMenu">
+                <span>الاقتباسات</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="collapse mobile-submenu" id="mobileQuotesMenu">
+                <a class="nav-link" href="https://www.aldiwan.net/Quote-Topics">موضوعات الاقتباسات</a>
+                <a class="nav-link" href="https://www.aldiwan.net/quotes.html">جميع الاقتباسات</a>
+            </div>
+
+            <a class="nav-link" href="https://www.aldiwan.net/lexicon"><span>المعجم الشعري</span></a>
+            <a class="nav-link mobile-community-link" href="https://www.aldiwan.net/community-feed">
+                <span>مجتمع الديوان</span>
+                <span class="mobile-new">جديد</span>
+            </a>
+        </nav>
+
+                    <div class="mobile-auth-actions">
+                <a class="mobile-join" href="https://www.aldiwan.net/register">انضم إلينا</a>
+                <a class="mobile-login" href="https://www.aldiwan.net/login">تسجيل دخول</a>
+            </div>
+            </div>
+</div>
+<div class="site-shell poem-site-shell"><main id="main-content" class="poem-page-main"><div class="site-container">
+<nav class="poem-breadcrumb" aria-label="مسار الصفحة">
+    <a href="https://www.aldiwan.net">الديوان</a><i class="bi bi-chevron-left"></i>
+            <a href="https://www.aldiwan.net/cat-poets-mauritania">موريتانيا</a><i class="bi bi-chevron-left"></i>
+                <a href="https://www.aldiwan.net/cat-poet-Mohammed-Youra">محمد ولد أحمد يوره</a><i class="bi bi-chevron-left"></i><span aria-current="page">حي الربوع من الكثيب الابلق</span>
+</nav>
+<div class="poem-layout"><div class="poem-main-column">
+<div class="poem-reader-card" data-poem-id="128535" data-authenticated="0" data-login-url="https://www.aldiwan.net/login"><div class="poem-print-brand" aria-hidden="true"><img src="https://aldiwancdn.net/v35/assets/img/logo-print-brown.svg?v=2" alt="" width="117" height="70"></div>
+<div class="poem-meta-row"><div class="poem-meta-inline"><span><i class="bi bi-list-ol"></i> عدد الأبيات: 15</span><span><i class="bi bi-eye"></i> 6,323 قراءة</span></div><a class="poem-explain-btn poem-explain-top" href="https://www.aldiwan.net/login" aria-label="سجّل الدخول لعرض شرح النص"><i class="bi bi-stars"></i><span>شرح النص</span></a></div>
+<div class="poem-tools-shell"><div class="poem-tools">
+<button class="poem-tool poem-tool-counter " type="button" data-poem-action="like" data-add-url="https://www.aldiwan.net/add_to_likes" data-remove-url="https://www.aldiwan.net/add_to_unlikes" data-count="2" aria-label="الإعجاب بالقصيدة" aria-pressed="false"><span class="tool-count">2</span><i class="bi bi-heart"></i></button>
+<button class="poem-tool poem-tool-counter " type="button" data-poem-action="save" data-add-url="https://www.aldiwan.net/add_to_favourites" data-remove-url="https://www.aldiwan.net/remove_from_favourites" data-count="2" aria-label="حفظ القصيدة" aria-pressed="false"><span class="tool-count">2</span><i class="bi bi-bookmark"></i></button>
+<button class="poem-tool poem-tool-icon" type="button" data-poem-action="share" data-community-share-url="https://www.aldiwan.net/community-feed" aria-label="مشاركة القصيدة"><i class="bi bi-share"></i></button>
+<button class="poem-tool poem-tool-wide" type="button" data-poem-action="tashkeel" aria-pressed="false"><i class="bi bi-slash-circle"></i><span>إزالة التشكيل</span></button>
+<button class="poem-tool poem-tool-wide" type="button" data-poem-action="contribute" data-submit-url="https://www.aldiwan.net/poem128535.html" aria-pressed="false"><i class="bi bi-pencil-square"></i><span>وضع مساهمة</span></button>
+<button class="poem-tool poem-tool-icon" type="button" data-poem-action="print" aria-label="طباعة القصيدة"><i class="bi bi-printer"></i></button>
+</div><button class="poem-tools-more-hint" type="button" data-poem-tools-more aria-label="إظهار بقية أدوات القصيدة"><i class="bi bi-chevron-left"></i></button></div>
+<div class="contribution-notice" id="contributionNotice" hidden><div class="contribution-notice-copy"><i class="bi bi-cursor-text"></i><div><strong>وضع المساهمة مفعّل</strong><span>حدد نصًا من القصيدة لإرسال اقتراحك.</span></div></div><button class="contribution-cancel" id="contributionCancel" type="button">إلغاء</button></div>
+<h1 class="poem-reader-title" id="poem-title">حي الربوع من الكثيب الابلق</h1><div class="poem-title-divider"></div>
+<section class="poem-explanation-panel" id="poemExplanationPanel" aria-live="polite" aria-busy="false" hidden>
+    <header class="poem-explanation-header"><div><i class="bi bi-stars" aria-hidden="true"></i><h2>شرح النص</h2></div></header>
+    <div class="poem-explanation-loading" data-poem-explanation-loading hidden><span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span>جاري إعداد شرح النص…</span></div>
+    <div class="poem-explanation-content" data-poem-explanation-content hidden></div>
+    <p class="poem-explanation-disclaimer" data-poem-explanation-disclaimer hidden>هذا الشرح مولّد آلياً بواسطة بيان، وقد يحتاج إلى مراجعة بشرية.</p>
+    <div class="poem-explanation-error" data-poem-explanation-error hidden><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span></span><button type="button" data-poem-explanation-retry>إعادة المحاولة</button></div>
+</section>
+<div class="poem-verses-list poem-display-vertical" id="poemText" data-poem-display="1"><div class="poem-line"><span>حي الربوع من الكثيب الابلق</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>بين المنار وبين ذات الاينق</span> </div><div class="poem-line"><span>عبث الزمان برسها فكأنها</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>خط المداد على حواشي المهرق</span> </div><div class="poem-line"><span>ما هي أول منزل متقادم</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>هاج الهموم على الفؤاد الشيّق</span> </div><div class="poem-line"><span>لا تنسبي للحمق نادب دمنة</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>ما استحمق العشاق غير الاحمق</span> </div><div class="poem-line"><span>ان المحبّ شهودهُ لدُموعه</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>فإذا احتبسن مصونةً لم يصدق</span> </div><div class="poem-line"><span>ما للزمان وفي الزمان عجائبٌ</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>رفع الذليل ورام خفض المرتقى</span> </div><div class="poem-line"><span>فجرى الحمار مع الجواد مسابقا</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>وتوطّنَ الفرزان ربع البيذق</span> </div><div class="poem-line"><span>هلا سألت أميم عن أحسابنا</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>ينبئك كل محقّق وموفّق</span> </div><div class="poem-line"><span>أنا الأولى تركت لنا أسلافُنا</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>نخلا من العلياء غير منبّق</span> </div><div class="poem-line"><span>وإذا الفهوم تقاصرت عن مشكل</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>نجلى دجنّته بفهم مشرق</span> </div><div class="poem-line"><span>وغذا يغادر منفق انفاقه</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>كنا على اللاواء عين المنفق</span> </div><div class="poem-line"><span>ونُطَوّق الأوى إلى أبوابنا</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>طوق الفخار وكان غير مطوّق</span> </div><div class="poem-line"><span>ونقى الطريد إذا أتى متخشيا</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>دون القتال ودون حفر الخندق</span> </div><div class="poem-line"><span>قل للذي يسعى ليدرك مجدنا</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>اسمعت قول الشاعر المتشدق</span> </div><div class="poem-line"><span>راحت مشرقة ورحت مغرّباً</span><i aria-hidden="true"><svg class="verse-sep-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg></i> <span>شتان بين مُغَرّبٍ ومشرق</span> </div></div>
+<div class="poem-about-separator"><span>نبذة عن القصيدة</span></div><div class="poem-tags"><a href="https://www.aldiwan.net/Poems-Topics-%D8%B9%D8%A7%D9%85%D8%A9.html">قصائد عامة</a> <a href="https://www.aldiwan.net/Type-عموديه">عموديه</a> <a href="https://www.aldiwan.net/sea-الكامل.html">بحر الكامل</a> <a href="https://www.aldiwan.net/q-ق">قافية ق</a></div>
+</div>
+<nav class="poem-prev-next"><a class="poem-nav-card poem-nav-prev" href="https://www.aldiwan.net/poem128534.html"><small><i class="bi bi-chevron-double-right"></i><span>الصفحة السابقة</span></small><strong>نواصح لكن كيف يسمع قيلها</strong></a> <a class="poem-nav-card poem-nav-next" href="https://www.aldiwan.net/poem128536.html"><small><i class="bi bi-chevron-double-left"></i><span>الصفحة التالية</span></small><strong>البدر عنك تولى آفلا أفلا</strong></a></nav>
+</div>
+<aside class="poem-sidebar"><section class="sidebar-card poet-profile-card poet-identity-card"><div class="poet-identity-primary"><img class="profile-poet-image poet-identity-image" src="https://aldiwancdn.net/images/cat_images/av_8831f1616c2ca4825402d77353a8a75b.webp" alt="محمد ولد أحمد يوره" loading="eager" decoding="async"><div class="poet-name-line poet-identity-name"><h2 title="محمد ولد أحمد يوره"><a href="https://www.aldiwan.net/cat-poet-Mohammed-Youra">محمد ولد أحمد يوره</a></h2>  </div><a class="poet-era poet-identity-era" href="https://www.aldiwan.net/cat-poets-mauritania">موريتانيا</a><span class="poet-username poet-identity-username" dir="ltr">@poet-Mohammed-Youra</span><button class="follow-btn profile-follow poet-identity-follow " id="poetFollowBtn" data-poet-follow type="button" data-follow-kind="cat"  data-cat-id="1606" data-follow-url="https://www.aldiwan.net/follow_cat" data-unfollow-url="https://www.aldiwan.net/cancel_follow_cat" data-followed="0" data-login-url="https://www.aldiwan.net/login" aria-pressed="false">متابعة</button></div><div class="poet-stats poet-identity-stats poet-identity-stats--two"><div><strong>14</strong><span>قصيدة</span></div><div><strong id="poetFollowersCount" data-count="270">270</strong><span>متابعين</span></div></div><div class="poet-profile-divider poet-identity-divider"></div><div class="poet-identity-about"><p><span class="poet-bio"><span class="poet-bio-line">وُلد محمد ولد أحمد يورة عام 1845 في منطقة إگيدي جنوب موريتانيا، وتوفي عام 1925 عن عمر يناهز 80 عامًا. ينحدر من أسرة &quot;أهل العاقل&quot; المعروفة في منطقة الترارزة، وهي أسرة مشهورة بالعلم والأدب. والدته هي منانة منت والد، وكان ينتمي إلى قبيلة &quot;أهل المختار أگد عثمان&quot;. عاش في بيئة ثرية بال…</span></span></p><a class="profile-more" href="https://www.aldiwan.net/cat-poet-Mohammed-Youra">المزيد عن محمد ولد أحمد يوره</a></div></section>
+<section class="sidebar-card follow-suggestions"><div class="sidebar-title-row"><h2><i class="bi bi-people"></i> اقتراحات متابعة</h2><a href="https://www.aldiwan.net/Poets-Authors">عرض الكل</a></div><div class="suggestion-list"><article><a class="follow-suggestion-avatar" href="https://www.aldiwan.net/cat-poet-Abdullah-Al-Mahjoubi" aria-label="صفحة عبدالله بن امبوي المحجوبي"><img src="https://aldiwancdn.net/images/cat_images/av_3ca6d3c1bfb0e9c14541ca11c8f45945.webp" alt="عبدالله بن امبوي المحجوبي" width="54" height="54" loading="lazy" decoding="async"></a><div class="follow-suggestion-copy"><h3 class="follow-suggestion-name"><a href="https://www.aldiwan.net/cat-poet-Abdullah-Al-Mahjoubi" title="عبدالله بن امبوي المحجوبي"><span>عبدالله بن امبوي المحجوبي</span></a>  </h3><span>3 قصيدة</span></div><button class="follow-btn " data-poet-follow type="button" data-follow-kind="cat"  data-cat-id="1575" data-follow-url="https://www.aldiwan.net/follow_cat" data-unfollow-url="https://www.aldiwan.net/cancel_follow_cat" data-followed="0" data-login-url="https://www.aldiwan.net/login" aria-pressed="false">متابعة</button></article><article><a class="follow-suggestion-avatar" href="https://www.aldiwan.net/cat-poet-Ould-Belaamche" aria-label="صفحة الشيخ ولد بلعمش"><img src="https://aldiwancdn.net/images/cat_images/av_99538eab6989744a6cfb0fed76b0dab3.webp" alt="الشيخ ولد بلعمش" width="54" height="54" loading="lazy" decoding="async"></a><div class="follow-suggestion-copy"><h3 class="follow-suggestion-name"><a href="https://www.aldiwan.net/cat-poet-Ould-Belaamche" title="الشيخ ولد بلعمش"><span>الشيخ ولد بلعمش</span></a> <i class="bi bi-patch-check-fill verified-classic" role="img" title="صفحة موثّقة من الديوان" aria-label="صفحة موثّقة من الديوان"></i>
+ </h3><span>5 قصيدة</span></div><button class="follow-btn " data-poet-follow type="button" data-follow-kind="cat"  data-cat-id="1053" data-follow-url="https://www.aldiwan.net/follow_cat" data-unfollow-url="https://www.aldiwan.net/cancel_follow_cat" data-followed="0" data-login-url="https://www.aldiwan.net/login" aria-pressed="false">متابعة</button></article><article><a class="follow-suggestion-avatar" href="https://www.aldiwan.net/cat-poet-Ibn-Abb-al-Shinqiti" aria-label="صفحة ابن آب الشنقيطي"><img src="https://aldiwancdn.net/images/cat_images/av_99c4e00282f8d325f71756beb3c40e84.webp" alt="ابن آب الشنقيطي" width="54" height="54" loading="lazy" decoding="async"></a><div class="follow-suggestion-copy"><h3 class="follow-suggestion-name"><a href="https://www.aldiwan.net/cat-poet-Ibn-Abb-al-Shinqiti" title="ابن آب الشنقيطي"><span>ابن آب الشنقيطي</span></a> <i class="bi bi-patch-check-fill verified-classic" role="img" title="صفحة موثّقة من الديوان" aria-label="صفحة موثّقة من الديوان"></i>
+ </h3><span>8 قصيدة</span></div><button class="follow-btn " data-poet-follow type="button" data-follow-kind="cat"  data-cat-id="3075" data-follow-url="https://www.aldiwan.net/follow_cat" data-unfollow-url="https://www.aldiwan.net/cancel_follow_cat" data-followed="0" data-login-url="https://www.aldiwan.net/login" aria-pressed="false">متابعة</button></article></div></section><section class="sidebar-card read-more-card"><div class="sidebar-title-row"><h2><i class="bi bi-journal-text"></i> اقرأ أيضاً لـمحمد ولد أحمد يوره</h2></div><a class="mini-poem-link" href="https://www.aldiwan.net/poem128529.html"><small>قصيدة عامة</small><strong>عج بالكبير أبي الكرام الكمل</strong><p class="read-more-preview--vertical"><span>عج بالكبير أبي الكرام الكمل</span><span>وأبي البنات وهن حرز المنزل</span></p></a><a class="mini-poem-link" href="https://www.aldiwan.net/poem128532.html"><small>قصيدة عامة</small><strong>منازل حول البير بانت سعادها</strong><p class="read-more-preview--vertical"><span>منازل حول البير بانت سعادها</span><span>ولم يبق الا نؤيها ورمادُها</span></p></a><a class="mini-poem-link" href="https://www.aldiwan.net/poem128530.html"><small>قصيدة عامة</small><strong>حول الاراك مغان من مغانينا</strong><p class="read-more-preview--vertical"><span>حول الاراك مغان من مغانينا</span><span>لاغبها الدهر جودٌ ذو أفاتينا</span></p></a></section></aside>
+<section class="related-poems" data-related-source="editorial"><div class="section-heading-row related-heading"><h2 class="section-title">قد يعجبك أيضاً</h2><a class="view-all" href="https://www.aldiwan.net/Poems-Topics-%D8%B9%D8%A7%D9%85%D8%A9.html">عرض الكل</a></div><div class="related-track mobile-scroll" id="relatedPoemsTrack"><article class="poem-card related-poem-card"><h3><a href="https://www.aldiwan.net/poem54771.html">بلغ سلامى إذا جئت البتول لها</a></h3><p class="poem-card-preview" data-poem-display="1"><span>بَلِّغ سَلاَمِى إِذَا جِئتَ البَتُولَ لَهَا</span><span>وقُل لَهَا إِنَّهَا أَغَرَت بي الوَلَهَا</span></p><div class="poem-card-footer"><a class="poet-mini" href="https://www.aldiwan.net/cat-poet-Al-Shaqroui"><img src="https://aldiwancdn.net/images/avatar.webp" alt="" loading="lazy" decoding="async">محمد ولد ابن ولد أحميدا</a><span class="like-count">5 <i class="bi bi-heart"></i></span></div></article><article class="poem-card related-poem-card"><h3><a href="https://www.aldiwan.net/poem99211.html">لتفترش الأحلام من لغتي حقلا</a></h3><p class="poem-card-preview" data-poem-display="1"><span>لِتَفترشَ الأحلام منْ لُغَتِي حَقْلا</span><span>أحاولُ أن ترْقى الحروفُ إلى أَعلى</span></p><div class="poem-card-footer"><a class="poet-mini" href="https://www.aldiwan.net/cat-poet-Ould-Belaamche"><img src="https://aldiwancdn.net/images/cat_images/av_99538eab6989744a6cfb0fed76b0dab3.webp" alt="" loading="lazy" decoding="async">الشيخ ولد بلعمش</a><span class="like-count">5 <i class="bi bi-heart"></i></span></div></article><article class="poem-card related-poem-card"><h3><a href="https://www.aldiwan.net/poem54647.html">كثر الملام ولم أك لأواري</a></h3><p class="poem-card-preview" data-poem-display="1"><span>كثر الملام ولم أك لأواري</span><span>ما في الحشا من زفرة وأوارِ</span></p><div class="poem-card-footer"><a class="poet-mini" href="https://www.aldiwan.net/cat-poet-Al-Shaqroui"><img src="https://aldiwancdn.net/images/avatar.webp" alt="" loading="lazy" decoding="async">محمد ولد ابن ولد أحميدا</a><span class="like-count">5 <i class="bi bi-heart"></i></span></div></article><article class="poem-card related-poem-card"><h3><a href="https://www.aldiwan.net/poem111853.html">حياة في حياة في حياة</a></h3><p class="poem-card-preview" data-poem-display="1"><span>حياة في حياة في حياة</span><span>مماتٌ في مماتٍ في مماتِ</span></p><div class="poem-card-footer"><a class="poet-mini" href="https://www.aldiwan.net/cat-poet-maelainin"><img src="https://aldiwancdn.net/images/cat_images/av_ee039e71f0ddd5c609d3f042315506bc.webp" alt="" loading="lazy" decoding="async">ماء العينين</a><span class="like-count">5 <i class="bi bi-heart"></i></span></div></article><article class="poem-card related-poem-card"><h3><a href="https://www.aldiwan.net/poem127307.html">الشعر يعرف فضله الشعراء</a></h3><p class="poem-card-preview" data-poem-display="1"><span>الشعرُ يعرفُ فضلهُ الشعراءُ</span><span>ويطيل قامة شخصه الأمراء</span></p><div class="poem-card-footer"><a class="poet-mini" href="https://www.aldiwan.net/cat-poet-Abdullah-Al-Mahjoubi"><img src="https://aldiwancdn.net/images/cat_images/av_3ca6d3c1bfb0e9c14541ca11c8f45945.webp" alt="" loading="lazy" decoding="async">عبدالله بن امبوي المحجوبي</a><span class="like-count">4 <i class="bi bi-heart"></i></span></div></article></div><button class="mobile-carousel-next" type="button" data-carousel-target="relatedPoemsTrack" aria-label="عرض المزيد من القصائد المقترحة"><i class="bi bi-chevron-left"></i></button></section>
+</div></div></main></div><div class="copy-toast" id="copy-toast" role="status" aria-live="polite">تم</div>
+<footer class="site-footer">
+            <div class="site-container footer-main">
+                <nav class="footer-links" aria-label="الصفحات التعريفية">
+                                            <a href="https://www.aldiwan.net/aboutus">عن الديوان</a>
+                                        <a href="https://blog.aldiwan.net/">المدونة</a>
+                    <a href="https://www.aldiwan.net/advertise">الإعلانات والرعايات</a>
+                    <a class="footer-developers-link" href="https://developers.aldiwan.net">بوابة المطورين</a>
+                    <a href="https://www.aldiwan.net/help">مركز المساعدة</a>
+                </nav>
+                <div class="store-badges" role="group" aria-label="تطبيقات الديوان">
+                    <a href="https://apps.apple.com/us/app/%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86-%D9%85%D9%88%D8%B3%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A/id6739617555"><img src="https://aldiwancdn.net/v35/assets/img/app-store.svg" alt="تحميل من App Store" width="135" height="40" loading="lazy" decoding="async"></a>
+                    <a href="https://play.google.com/store/apps/details?id=com.alamiyaalhoura.diwan"><img src="https://aldiwancdn.net/v35/assets/img/google-play.svg" alt="تحميل من Google Play" width="135" height="40" loading="lazy" decoding="async"></a>
+                </div>
+            </div>
+            <div class="site-container footer-bottom">
+                <div class="footer-social-group d-flex flex-column flex-md-row align-items-center gap-3">
+                    <div class="social-links" role="group" aria-label="الشبكات الاجتماعية">
+                        <a href="https://x.com/AldiwanNet" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://www.instagram.com/AldiwanNet" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.facebook.com/AldiwanNet" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.pinterest.com/AldiwanNet" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                        <a href="https://t.me/AldiwanNet" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+                        <a href="https://aldiwannet.tumblr.com" aria-label="Tumblr"><i class="bi bi-tumblr"></i></a>
+                    </div>
+                    <span class="google-preferred-source" id="googlePreferredSource" data-lang="ar"></span>
+                </div>
+                <div class="footer-legal-group">
+                    <nav class="footer-policy-links" aria-label="صفحات الخصوصية والسياسات">
+                                                    <a href="https://www.aldiwan.net/privacy">سياسة الخصوصية</a>
+                                                    <a href="https://www.aldiwan.net/nc-copyright">إشعار حقوق الطبع والنشر</a>
+                                                    <a href="https://www.aldiwan.net/Terms-of-Service">الشروط والأحكام</a>
+                                            </nav>
+                    <div class="footer-copyright">© 2026 مؤسسة الديوان</div>
+                </div>
+            </div>
+        </footer>
+        <script type="95e8dc42a13be34be9baab36-text/javascript">
+            (function () {
+                var button = document.getElementById('googlePreferredSource');
+                if (button) {
+                    button.setAttribute('google-add-preferred-source-btn', '');
+                    button.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+                }
+            }());
+        </script>
+        <script async src="https://news.google.com/swg/js/v1/publisher.js" type="95e8dc42a13be34be9baab36-text/javascript"></script>
+                    <dialog class="guest-follow-dialog" id="guestFollowLoginDialog" data-login-url="https://www.aldiwan.net/login" aria-labelledby="guestFollowLoginTitle">
+    <div class="guest-follow-dialog-card">
+        <button class="guest-follow-dialog-close" type="button" data-guest-follow-dialog-close aria-label="إغلاق نافذة تسجيل الدخول"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <a class="guest-follow-dialog-logo" href="https://www.aldiwan.net" aria-label="الديوان - الرئيسية"><img src="https://aldiwancdn.net/v35/assets/img/logo.svg" width="112" height="67" alt="الديوان" loading="lazy" decoding="async"></a>
+        <div class="guest-follow-dialog-heading">
+            <span>تابع ما تحب</span>
+            <h2 id="guestFollowLoginTitle">تسجيل الدخول للمتابعة</h2>
+            <p>سجّل دخولك لمتابعة الشعراء والكتّاب والعودة إلى الصفحة نفسها.</p>
+        </div>
+                <form class="guest-follow-login-form" method="POST" action="https://www.aldiwan.net/login" data-turnstile-form data-turnstile-action="member_login">
+            <input type="hidden" name="_token" value="WcWhoXPUqOwEVcd8fDK6Mzhxz9HM6T5ibxw6aXfa">            <input type="hidden" name="redirect_to" value="https://www.aldiwan.net/poem128535.html">
+            <label for="guest-follow-identifier">البريد الإلكتروني أو اسم المستخدم</label>
+            <div class="guest-follow-input"><i class="bi bi-person" aria-hidden="true"></i><input id="guest-follow-identifier" name="login" type="text" value="" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com أو username" required></div>
+            <label for="guest-follow-password">كلمة المرور</label>
+            <div class="guest-follow-input"><i class="bi bi-lock" aria-hidden="true"></i><input id="guest-follow-password" name="password" type="password" autocomplete="current-password" required></div>
+            <div class="guest-follow-login-options"><label><input name="remember" type="checkbox"><span>تذكرني</span></label><a href="https://www.aldiwan.net/forget">نسيت كلمة المرور؟</a></div>
+            <button class="guest-follow-login-submit" type="submit">تسجيل الدخول <i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+        </form>
+        <div class="auth-social-row" role="group" data-auth-social-redirect="https://www.aldiwan.net/poem128535.html" aria-label="خيارات الدخول السريع">
+        <button class="auth-social-button auth-social-google" type="button" data-auth-social-provider="google">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.61 20.08H42V20H24v8h11.3A12 12 0 1 1 31.96 15.04l5.66-5.66A20 20 0 1 0 44 24c0-1.34-.14-2.65-.39-3.92Z"/>
+            <path fill="#FF3D00" d="m6.31 14.69 6.57 4.82A12 12 0 0 1 24 12c3.06 0 5.84 1.15 7.96 3.04l5.66-5.66A19.92 19.92 0 0 0 24 4 20 20 0 0 0 6.31 14.69Z"/>
+            <path fill="#4CAF50" d="M24 44c5.17 0 9.86-1.98 13.41-5.19l-6.19-5.24A11.93 11.93 0 0 1 24 36a12 12 0 0 1-11.28-7.95L6.2 33.08A20 20 0 0 0 24 44Z"/>
+            <path fill="#1976D2" d="M43.61 20.08H24v8h11.3a12.03 12.03 0 0 1-4.08 5.57l6.19 5.24C36.97 39.2 44 34 44 24c0-1.34-.14-2.65-.39-3.92Z"/>
+        </svg>
+        <span>المتابعة باستخدام <bdi dir="ltr">Google</bdi></span>
+    </button>
+            <button class="auth-social-button auth-social-apple" type="button" data-auth-social-provider="apple">
+        <i class="bi bi-apple" aria-hidden="true"></i>
+        <span>المتابعة باستخدام <bdi dir="ltr">Apple</bdi></span>
+    </button>
+        </div>
+<p class="auth-social-error" data-auth-social-error role="alert" hidden></p>
+
+<script type="95e8dc42a13be34be9baab36-text/javascript">
+document.addEventListener('DOMContentLoaded', function () {
+    var socialAuthLoadPromise = null;
+
+    function ensureSocialAuthLoaded() {
+        if (typeof window.aldiwanSocialLogin === 'function') {
+            return Promise.resolve();
+        }
+        if (socialAuthLoadPromise) {
+            return socialAuthLoadPromise;
+        }
+
+        socialAuthLoadPromise = new Promise(function (resolve, reject) {
+            var script = document.createElement('script');
+            script.src = "https:\/\/aldiwancdn.net\/js\/firebase-auth.js?id=dfb07275b19b17cbd312f9d8f4d8edb3";
+            script.defer = true;
+            script.dataset.aldiwanLazySocialAuth = 'true';
+            script.onload = function () { resolve(); };
+            script.onerror = function () { reject(new Error('social-auth-load-failed')); };
+            document.head.appendChild(script);
+        });
+
+        return socialAuthLoadPromise;
+    }
+
+    document.querySelectorAll('[data-auth-social-provider]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+            var errorBox = document.querySelector('[data-auth-social-error]');
+            var buttons = document.querySelectorAll('[data-auth-social-provider]');
+            errorBox.hidden = true;
+            buttons.forEach(function (item) { item.disabled = true; });
+            button.classList.add('is-loading');
+
+            try {
+                await ensureSocialAuthLoaded();
+                if (typeof window.aldiwanSocialLogin !== 'function') {
+                    throw new Error('social-auth-unavailable');
+                }
+                var response = await window.aldiwanSocialLogin(button.dataset.authSocialProvider);
+                var socialRow = button.closest('[data-auth-social-redirect]');
+                var redirectUrl = (socialRow && socialRow.dataset && socialRow.dataset.authSocialRedirect)
+                    ? socialRow.dataset.authSocialRedirect
+                    : ((response && response.redirect) ? response.redirect : "https:\/\/www.aldiwan.net");
+                window.location.assign(redirectUrl);
+            } catch (error) {
+                console.error('[SocialAuth Error]', error);
+                var cancelled = error && (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request');
+                var popupBlocked = error && error.code === 'auth/popup-blocked';
+                var unauthorizedDomain = error && error.code === 'auth/unauthorized-domain';
+                var notAllowed = error && error.code === 'auth/operation-not-allowed';
+
+                if (cancelled) {
+                    errorBox.textContent = 'تم إغلاق نافذة تسجيل الدخول قبل إكمال العملية.';
+                } else if (popupBlocked) {
+                    errorBox.textContent = 'قام المتصفح بحظر نافذة تسجيل الدخول. يرجى السماح بالنوافذ المنبثقة (Pop-ups) وإعادة المحاولة.';
+                } else if (unauthorizedDomain) {
+                    errorBox.textContent = 'الدومين غير مصرح به في Firebase (يرجى إضافة النطاق إلى Authorized Domains في لوحة تحكم Firebase).';
+                } else if (notAllowed) {
+                    errorBox.textContent = 'طريقة الدخول هذه غير مفعّلة في لوحة تحكم Firebase (Authentication -> Sign-in providers).';
+                } else if (error && error.message && error.message.indexOf('Firebase web config is missing') !== -1) {
+                    errorBox.textContent = 'إعدادات Firebase Web غير مكتملة في ملف .env على الخادم.';
+                } else if (error && error.message && !error.message.includes('Firebase') && error.message !== 'social-auth-unavailable') {
+                    errorBox.textContent = error.message;
+                } else {
+                    errorBox.textContent = 'تعذّر بدء الدخول السريع حالياً، يرجى المحاولة مرة أخرى.';
+                }
+                errorBox.hidden = false;
+            } finally {
+                button.classList.remove('is-loading');
+                buttons.forEach(function (item) { item.disabled = false; });
+            }
+        });
+    });
+});
+</script>
+        <p class="guest-follow-register">ليس لديك حساب؟ <a href="https://www.aldiwan.net/register">سجّل الآن</a></p>
+    </div>
+</dialog>
+        <script data-cfasync="false">
+(function () {
+    var sitekey = "0x4AAAAAAB1OqnElscVER4yh";
+    var trustedLoginDigests = ["a9377e6df0abfa713fbb85be6fc064c321ad4a978fe8ed7660d017867d0a1908","76643e9966995f2755766c635a624c77d324193cba053cc4b04c16c0566962d3","d8fd1310fd36d261f08f95013a959d6926acd451a6a23ea0889d5c0609329057","c0fcfeb85ba6fe97fff6d1e526fe2e10e460f789da9d532a58c6b006cf6bbf17","f358d712782025ba9fb140db02543660d51a6640bb92d7b6c4dd62680f47c368","a89576d33b7d248b4707e23812771abf0ecc3a119e274a04281b6abe06c02682","03f784a89d9a5d10e81bae005d589a51241dbff211280fed5977c327b5dc58bb","1ead36471b6e8bda507fdedabb87c9adfd8dc812a1fa456930ba0c734d248bd8","eac8af76e44a279117d9e7e491fb71ae28b809cb0ff3557e5bf5d8ce62863354","f17d3858c5e155aada92711c79cb9f53f1e2b845bc685dbd0f6e506dbf3e0b44","24c251c4ef88b423ec6b82a4139a4479e0f89061d0b6d7bd469ee1e772cd1fdd","47158f99e168bbe6835e046ef963e772fb425005ab294cb89318c4f5580d036c","0a5bf835342b958813653bc935aa8b948eb237f97c143c360925f77c0d8cc9ba","d428620297302a70e31cf367ffdac5d6eefb78aabd7ddc254f3ee9f46775ef29","989e66a86f39dec30ceed9a914c8d06add454aab95e0c303865155fdedc7153b","640d9bab49f916c191d649f2746bebd57f41793f6ceacbfa473280fda0b78c77","3311f8e606eb198d0795cf22b99c55668a55b3f5956577c7511c7041ac295e20","597fa102498560938ce3954b819eb8a008b74f957c050a28a26f82738745b104","030a0381d408350650769ebb8c2fcbece180f791b5295fb21dd20afc4c38083c","99e0fdfff4331e4ca75f6148f4f6d0f278fe29b2786146a91ae65c20dd59e345"];
+    var states = [];
+    function stateFor(form) { for (var i=0;i<states.length;i++) if(states[i].form===form)return states[i]; return null; }
+    function setBusy(form,busy){var button=form.querySelector('[type="submit"]');if(button)button.disabled=busy;}
+    function showError(form){var current=form.parentNode.querySelector('[data-turnstile-error]');if(!current){current=document.createElement('div');current.className='auth-error';current.setAttribute('data-turnstile-error','');current.setAttribute('role','alert');form.parentNode.insertBefore(current,form);}current.textContent='تعذر إكمال التحقق الأمني. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.';}
+    function putToken(form,token){var input=form.querySelector('input[name="cf-turnstile-response"]');if(!input){input=document.createElement('input');input.type='hidden';input.name='cf-turnstile-response';form.appendChild(input);}input.value=token;}
+    function finish(state, token, reason) {
+        var pending = state.pending;
+        if (!pending) return;
+        clearTimeout(pending.timer);
+        state.pending = null;
+        putToken(state.form, token || '');
+        setBusy(state.form, false);
+        if (reason) { showError(state.form); pending.reject(new Error(reason)); }
+        else pending.resolve(token);
+    }
+    function render(state) {
+        if (state.widgetId !== null) return;
+        state.widgetId = window.turnstile.render(state.container, {
+            sitekey: sitekey,
+            // This component owns the single token input; avoid a second automatic field.
+            'response-field': false,
+            action: state.form.getAttribute('data-turnstile-action') || 'form_submit',
+            execution: 'execute', appearance: 'interaction-only',
+            callback: function(token) { finish(state, token); },
+            'error-callback': function(code) {
+                console.warn('AlDiwan Turnstile error:', String(code || 'unknown'));
+                finish(state, '', 'turnstile-failed');
+                return true;
+            },
+            'expired-callback': function() { putToken(state.form, ''); finish(state, '', 'turnstile-expired'); },
+            'timeout-callback': function() { finish(state, '', 'turnstile-timeout'); }
+        });
+    }
+    function trustedLogin(form) {
+        if (form.getAttribute('data-turnstile-action') !== 'member_login'
+            || !trustedLoginDigests.length || !window.crypto || !window.crypto.subtle
+            || typeof window.TextEncoder !== 'function') return Promise.resolve(false);
+        var login = form.querySelector('input[name="login"]') || form.querySelector('input[name="email"]');
+        if (!login || typeof login.value !== 'string') return Promise.resolve(false);
+        var normalized = login.value.trim().toLowerCase();
+        if (!normalized) return Promise.resolve(false);
+        var candidates = [normalized];
+        var withoutPrefix = normalized.replace(/^@+/, '');
+        if (withoutPrefix !== normalized) candidates.push(withoutPrefix);
+        return Promise.all(candidates.map(function(value) {
+            return window.crypto.subtle.digest('SHA-256', new window.TextEncoder().encode(value)).then(function(bytes) {
+                return Array.prototype.map.call(new Uint8Array(bytes), function(byte) {
+                    return byte.toString(16).padStart(2, '0');
+                }).join('');
+            });
+        })).then(function(hashes) {
+            return hashes.some(function(hash) { return trustedLoginDigests.indexOf(hash) !== -1; });
+        }).catch(function() { return false; });
+    }
+    function executeTurnstile(form) {
+        init();
+        var state = stateFor(form);
+        if (!state) { showError(form); return Promise.reject(new Error('turnstile-not-ready')); }
+        if (state.pending) return state.pending.promise;
+        var resolvePending, rejectPending;
+        var promise = new Promise(function(resolve, reject) { resolvePending = resolve; rejectPending = reject; });
+        var pending = { promise: promise, resolve: resolvePending, reject: rejectPending, timer: null };
+        state.pending = pending;
+        putToken(form, '');
+        var error = form.parentNode.querySelector('[data-turnstile-error]');
+        if (error) error.textContent = '';
+        setBusy(form, true);
+        pending.timer = setTimeout(function() { finish(state, '', 'turnstile-timeout'); }, 120000);
+        var readyUntil = Date.now() + 15000;
+        function start() {
+            if (state.pending !== pending) return;
+            if (!window.turnstile) {
+                if (Date.now() >= readyUntil) finish(state, '', 'turnstile-not-ready');
+                else setTimeout(start, 100);
+                return;
+            }
+            try {
+                var alreadyRendered = state.widgetId !== null;
+                render(state);
+                if (alreadyRendered) window.turnstile.reset(state.widgetId);
+                window.turnstile.execute(state.widgetId);
+            } catch (error) { finish(state, '', 'turnstile-failed'); }
+        }
+        start();
+        return promise;
+    }
+    function execute(form) {
+        init();
+        var state = stateFor(form);
+        if (!state) { showError(form); return Promise.reject(new Error('turnstile-not-ready')); }
+        if (state.pending) return state.pending.promise;
+        if (state.checking) return state.checkPromise;
+        state.checking = true;
+        setBusy(form, true);
+        state.checkPromise = trustedLogin(form).then(function(isTrusted) {
+            state.checking = false;
+            if (!isTrusted) return executeTurnstile(form);
+            putToken(form, '');
+            var error = form.parentNode.querySelector('[data-turnstile-error]');
+            if (error) error.textContent = '';
+            setBusy(form, false);
+            return '';
+        });
+        return state.checkPromise;
+    }
+    function init() {
+        var forms = document.querySelectorAll('form[data-turnstile-form]');
+        Array.prototype.forEach.call(forms, function(form) {
+            if (stateFor(form)) return;
+            var container = document.createElement('div');
+            // Let Turnstile display and receive interaction when a challenge requires it.
+            container.style.cssText = 'max-width:100%;margin:12px 0';
+            form.appendChild(container);
+            states.push({form: form, container: container, widgetId: null, pending: null, submitting: false, checking: false, checkPromise: null});
+            if (!form.hasAttribute('data-turnstile-manual')) {
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    var state = stateFor(form);
+                    if (state.pending || state.submitting || state.checking) return;
+                    execute(form).then(function() {
+                        state.submitting = true;
+                        setBusy(form, true);
+                        HTMLFormElement.prototype.submit.call(form);
+                    }).catch(function() {});
+                });
+            }
+        });
+    }
+    window.aldiwanTurnstile={execute:execute};window.aldiwanTurnstileReady=init;
+    init();
+    document.addEventListener('DOMContentLoaded', init);
+}());
+</script>
+
+<script data-cfasync="false" src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=aldiwanTurnstileReady&amp;render=explicit" async></script>
+                <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة"><i class="bi bi-chevron-up"></i></button>
+
+    <script data-cfasync="false" src="https://aldiwancdn.net/v35/assets/vendor/bootstrap/5.3.8/js/bootstrap.bundle.min.js" defer></script>
+    <script data-cfasync="false" src="https://aldiwancdn.net/v35/assets/js/site.bundle.js?id=f1c3cbdb19752533befeb2daa6246316" defer></script>
+    <script data-cfasync="false" src="https://aldiwancdn.net/v35/assets/js/community-composer.bundle.js?id=be1f411550ded521477411c23f09809e" defer></script>
+
+    
+    <script src="https://aldiwancdn.net/js/local-time.js" defer type="95e8dc42a13be34be9baab36-text/javascript"></script>
+    <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="95e8dc42a13be34be9baab36-|49" defer></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64f6f1ea92abc1d',t:'MTc5NjQzNTc4Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64f6f1ea92abc1d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

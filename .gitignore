@@ -1,0 +1,11 @@
+node_modules
+dist
+tools/.cache
+*.local
+.env
+.env.*
+*.log
+diwan-backup-*.json
+*.backup.json
+.claude/settings.local.json
+.claude/
