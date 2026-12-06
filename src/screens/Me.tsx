@@ -22,7 +22,7 @@ function Profile(){
   ] as const;
   const s=streak(d.days);
   return<div className="page">
-    <div className="head"><div><div className="eyebrow">ملفي</div><h1 className="title">{name?`مجلس ${name}`:'ملفك الأدبي'}</h1><p className="lead">كل ما هنا محفوظ على جهازك وحده، دون حساب ولا خادم. احفظ نسخة احتياطية من الإعدادات لتنقله إلى جهاز آخر.</p></div>
+    <div className="head"><div><div className="eyebrow">ملفي</div><h1 className="title">{name?`مجلس ${name}`:'ملفك الأدبي'}</h1><p className="lead">كل ما هنا محفوظ على جهازك وحده، دون حساب ولا خادم. ولنقل بياناتك إلى جهاز آخر صدّر نسخة احتياطية من الإعدادات.</p></div>
       <div className="row-flex"><A to="settings" className="btn"><Cog/>الإعدادات</A></div></div>
     {!name&&<div className="frame plain row-flex" style={{marginBottom:24}}><span className="small">بماذا نناديك؟</span><input className="input" style={{maxWidth:240}} placeholder="اسمك أو كنيتك (اختياري)" onBlur={e=>e.target.value.trim()&&setting('name',e.target.value.trim().slice(0,60))} onKeyDown={e=>{if(e.key==='Enter')(e.target as HTMLInputElement).blur()}} aria-label="الاسم"/></div>}
     <div className="frame plain row-flex" style={{gap:18,marginBottom:24}}><Flame size={30} className="gold"/><div><div style={{font:'700 26px var(--f-poem)'}}>{s?`${arNum(s)} ${s===1?'يوم':s===2?'يومان':s<=10?'أيام':'يومًا'} متتالية`:'ابدأ سلسلة أيامك'}</div><div className="small muted">أيام فيها قراءة أو حفظ أو مراجعة أو كتابة</div></div></div>
@@ -76,7 +76,7 @@ function Offline(){
   const full=st&&st.done>=st.total;
   return<div className="frame plain">
     <h3 className="row-flex" style={{font:'700 20px var(--f-poem)'}}><CloudDownload size={20} className="gold"/>القراءة دون اتصال</h3>
-    <p className="small muted" style={{margin:'6px 0 12px'}}>الواجهة والفهرس يُحفظان تلقائيًا بعد أول زيارة، وكل قصيدة أو كتاب تفتحه يبقى متاحًا. ولقراءة المكتبة كلها دون اتصال نزّلها مرة واحدة (نحو ٣٠ م.ب).</p>
+    <p className="small muted" style={{margin:'6px 0 12px'}}>الواجهة والفهرس يُحفظان تلقائيًا بعد أول زيارة، وكل قصيدة أو كتاب تفتحه يبقى متاحًا. ولقراءة المكتبة كلها دون اتصال نزّلها مرة واحدة (نحو ٢٦ م.ب).</p>
     {!sw&&<NoteBox warn>عامل الخدمة غير مفعّل في هذه الجلسة (نسخة التطوير أو متصفح لا يدعمه)، فقد لا تعمل القراءة دون اتصال هنا. جرّبها في النسخة المبنية أو المثبتة.</NoteBox>}
     {st&&<div style={{margin:'12px 0'}}><div className="row-flex small" style={{justifyContent:'space-between'}}><span>{full?'المكتبة كلها على جهازك':`على الجهاز ${arNum(st.done)} من ${arNum(st.total)} ملفًا`}</span>{usage&&<span className="muted"><HardDrive size={13} style={{verticalAlign:'-2px'}}/> المستخدم: {usage}</span>}</div><div className="bar" style={{marginTop:6}}><i style={{width:`${st.done/st.total*100}%`}}/></div></div>}
     <button className="btn primary" disabled={busy||!!full||!('caches'in window)} onClick={()=>void run()}><CloudDownload/>{busy?'جارٍ التنزيل…':full?'نُزّلت المكتبة':'نزّل المكتبة كاملة'}</button>
@@ -162,8 +162,9 @@ function About(){
     </div>
     <h2 style={{font:'700 24px var(--f-poem)',margin:'36px 0 10px'}}>منهج التوثيق</h2>
     <ul className="prose" style={{paddingInlineStart:22,margin:0}}>
-      <li>لا نصنع نصًا ولا ننسب بيتًا ولا نخترع تاريخًا أو خبرًا. ما لم نجد له مصدرًا تركناه.</li>
+      <li>لا نصنع نصًا، ولا ننسب بيتًا إلى غير من نسبه إليه مصدره، ولا نخترع تاريخًا أو خبرًا. وما لم نجد له مصدرًا تركناه.</li>
       <li>نصوص القصائد من ويكي مصدر العربية، بلفظها وضبطها كما وردت، مع رقم المراجعة وتاريخها في صفحة كل قصيدة. ولم تُقابَل بطبعات محققة، فهي <b>نصوص منقولة لا محققة</b>.</li>
+      <li>صُحّحت آليًا أخطاء النقل الرقمي وحدها، كالحروف الفارسية الداخلة في الرسم، والشدة الموضوعة على الألف، والحركات المكررة، والمسافات قبل علامات الترقيم؛ ولم يُمسّ لفظ بيت. وأُصلح ترتيب الأشطر في قصائد انزاحت فيها، وما تعذّر إصلاحه بثقة تُرك كما هو. والشطر الساقط في المصدر يُعلَّم ولا يُكمَّل.</li>
       <li>البحر والروي <b>محسوبان آليًا</b> بمحرّك تقطيع يجزم بالبحر إذا اطّرد على ٦٠٪ من الأشطر المضبوطة على الأقل، وتُذكر النسبة دائمًا. وما لم يكفِ ضبطه بقي بلا بحر.</li>
       <li>الشروح الموجزة لأبيات اليوم من تحرير المنصة، ومنصوص على ذلك عندها. وما لا شرح له يقال فيه ذلك صراحة.</li>
       <li>الأخبار منقولة بنصها من كتبها، وتحت كل خبر درجته: ثابت أو رواية أو مختلف فيه.</li>

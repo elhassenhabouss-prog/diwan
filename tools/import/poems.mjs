@@ -1,6 +1,6 @@
 // يحوّل النصوص الخام إلى قاعدة القصائد: يفكّ القوالب، يزيل المكرّر، يحدّد الرويّ والبحر حسابيًا، ويصفّي ما لا يليق
 import fs from 'node:fs';import path from 'node:path';
-import{normalize,detectRawi,stripMarks}from'../../src/lib/arabic.ts';import{detectMeter,tashkeelRatio}from'../../src/lib/arud.ts';import{POETS}from'./poets.mjs';
+import{normalize,detectRawi,stripMarks}from'../../src/lib/arabic.ts';import{detectMeter,tashkeelRatio}from'../../src/lib/arud.ts';import{POETS}from'./poets.mjs';import{fixText}from'./fix.mjs';
 const RAW=path.resolve(import.meta.dirname,'../.cache/raw');
 const AUTH={imru:/امر[ؤئ] القيس/,labid:/لبيد/,rawaha:/رواحة/,umar:/عمر ا?بن أبي ربيعة/,qays:/الملوح|مجنون/,maarri:/المعري/,mutamid:/المعتمد/,lisan:/الخطيب/,farazdaq:/الفرزدق/,rundi:/الرندي/,hutaya:/الحطيئة/};
 // ألفاظ الفحش: تُستبعد القصيدة كلها (لا يُحذف منها بيت ولا يُغيَّر)
@@ -9,7 +9,8 @@ const LEWD=B('[وفبلك]?(ال)?(اير|ايور|ايري|ايره|ايرك|ا
 // في دواوين يكثر فيها الخمر والمجون يُشترط الخلوّ من معجمهما كذلك
 const STRICT=new Set(['abunuwas','bashshar','umar','ibnmutazz','ibnrumi']);
 const WINE=/(^| )[وفبلك]?(ال)?(خمر|خمرا|خمره|خمور|مدام|مدامه|مدامي|راح|راحا|راح|قهوه|صهباء|صهبا|عقار|عقارا|كاس|كاسا|كاسي|كووس|كاسات|سلاف|سلافه|نديم|ندماي|ندمان|ندامي|شراب|اسقني|سقني|اسقنيها|اسقياني|ساقي|ساق|دن|دنان|خمار|خماره|حانه|حانات|سكر|سكران|سكرا|صبوح|غبوق|اصطبح|شرب|الشرب|قبله|قبلته|قبلتها|قبلت|اقبل فاه|لثم|لثمت|لثمته|عانقت|عانقته|ضاجع|ضجيع|ضجيعي|ضجيعا|غلام|غلاما|الغلمان|امرد|المرد|ريقه|ريقها|ريقته|ثدي|ثدياها|نهد|نهدها|ردف|ردفها|ردفه|اردافه|عذاره|غنج|خلع العذار|مجون|المجون|زنار|صليب|قينه|قيان|مضاجع|بكر|افتض|حرام|مزمار|عود|طنبور)( |$)/;
-const clean=s=>s.replace(/\{\{(صل|صلى الله عليه وسلم)\}\}/g,'ﷺ').replace(/\{\{عنه[^}]*\}\}/g,'رضي الله عنه').replace(/\{\{[^{}]*\}\}/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/<ref[^>]*\/>|<ref.*?<\/ref>/gs,'').replace(/<[^>]+>/g,' ').replace(/'{2,}/g,'').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/[ \t​-‏﻿]+/g,' ').replace(/ ([ًٌٍَُِّْ])/g,'$1').trim();
+const clean=s=>fixText(clean0(s));
+const clean0=s=>s.replace(/\{\{(صل|صلى الله عليه وسلم)\}\}/g,'ﷺ').replace(/\{\{عنه[^}]*\}\}/g,'رضي الله عنه').replace(/\{\{[^{}]*\}\}/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/<ref[^>]*\/>|<ref.*?<\/ref>/gs,'').replace(/<[^>]+>/g,' ').replace(/'{2,}/g,'').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/[ \t​-‏﻿]+/g,' ').replace(/ ([ًٌٍَُِّْ])/g,'$1').trim();
 function block(t){const q=/\{\{\s*قصيدة1\s*\|([\s\S]*?)\}\}/.exec(t);if(q){const h=q[1].split('|').map(x=>x.trim()).filter(Boolean),o=[];for(let i=0;i<h.length;i+=2)o.push(h[i]+'\\\\'+(h[i+1]||''));return o.join('\n')}
   const m=/\{\{\s*أبيات\s*\|/.exec(t);if(!m){if(t.length>14000)return null;const d=t.split('\n').filter(l=>/\S \.{3} \S/.test(l)).map(l=>l.replace(' ... ','\\\\'));return d.length>3?d.join('\n'):null}let d=2,i=m.index+m[0].length,s=i;for(;i<t.length&&d>0;i++){if(t[i]==='{')d++;else if(t[i]==='}')d--}return t.slice(s,i-2)}
 export function buildPoems(){

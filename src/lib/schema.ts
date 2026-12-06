@@ -101,3 +101,13 @@ export function grade(c:Card|undefined,ok:boolean,today:string):Card{
   return{box,due:addDays(today,ok?STEPS[box]:box?1:0),seen:p.seen+1,lapses:p.lapses+(ok?0:1)};
 }
 export const dueCards=(p:MemoPlan,today:string)=>Object.entries(p.cards).filter(([,c])=>c.due<=today).map(([i])=>+i).sort((a,b)=>a-b);
+/** موضع بيت محفوظ في نص القصيدة الحالي: إذا أُصلح ترتيب الأشطر بعد حفظه، نتعرّف عليه بنصه.
+ *  يعيد الموضع نفسه إن طابق، أو موضعًا جديدًا، أو -1 إن لم يُعثر عليه. */
+export function relocateVerse(v:[string,string][],i:number,a:string,b:string,norm:(s:string)=>string):number{
+  const A=norm(a),B=norm(b),at=(k:number,x:string,y:string)=>!!v[k]&&norm(v[k][0])===x&&norm(v[k][1])===y;
+  if(at(i,A,B))return i;
+  let k=v.findIndex((_,j)=>at(j,A,B));if(k>=0)return k;
+  // بعد الإصلاح لا يبقى الزوج القديم مجتمعًا: نتبع الشطر الذي كان صدرًا، ثم الذي كان عجزًا
+  for(const h of[A,B]){if(!h)continue;k=v.findIndex(x=>norm(x[0])===h||norm(x[1])===h);if(k>=0)return k}
+  return -1;
+}

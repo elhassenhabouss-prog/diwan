@@ -1,9 +1,9 @@
 // يبني قاعدة المحتوى public/content من النصوص المجلوبة + ملفات التحرير content-src
 // يفشل صراحة إن لم يجد نصًا أحال إليه التحرير، فلا يُعرض شاهد بلا مصدر.
 import fs from 'node:fs';import path from 'node:path';import{createHash}from'node:crypto';
-import{api}from'./ws.mjs';import{buildPoems}from'./poems.mjs';
+import{api}from'./ws.mjs';import{fixText,stats as fixStats}from'./fix.mjs';import{buildPoems}from'./poems.mjs';
 import{normalize,detectRawi,stripMarks}from'../../src/lib/arabic.ts';import{detectMeter,meterById}from'../../src/lib/arud.ts';
-import{ERAS}from'../../content-src/eras.mjs';import{POETS}from'../../content-src/poets.mjs';import{BOOKS,AKHBAR}from'../../content-src/books.mjs';import{CURATED,DAILY,FAWAID}from'../../content-src/curated.mjs';import{TRACKS}from'../../content-src/lessons.mjs';
+import{ERAS}from'../../content-src/eras.mjs';import{POETS}from'../../content-src/poets.mjs';import{BOOKS,AKHBAR}from'../../content-src/books.mjs';import{CURATED,DAILY,FAWAID}from'../../content-src/curated.mjs';import{CORRECTIONS}from'../../content-src/corrections.mjs';import{findShift,unshift}from'./align.mjs';import{TRACKS}from'../../content-src/lessons.mjs';
 const ROOT=path.resolve(import.meta.dirname,'../..'),OUT=path.join(ROOT,'public/content'),C=path.join(ROOT,'tools/.cache');
 fs.rmSync(OUT,{recursive:true,force:true});for(const d of['','poems','books','lexicon'])fs.mkdirSync(path.join(OUT,d),{recursive:true});
 const warn=[],W=(f,o)=>fs.writeFileSync(path.join(OUT,f),JSON.stringify(o));
@@ -12,7 +12,7 @@ const page=async(t,h='ar.wikisource.org')=>{const p=(await api({action:'query',p
 
 // ---------- القصائد ----------
 const{poems,report}=buildPoems();
-const DB={};const tidy=s=>s.replace(/ـ+/g,'').replace(/\s+/g,' ').replace(/'{2,}/g,'').trim();
+const DB={};const tidy=s=>fixText(tidy0(s));const tidy0=s=>s.replace(/ـ+/g,'').replace(/\s+/g,' ').replace(/'{2,}/g,'').trim();
 for(const p of POETS)DB[p.id]=(poems[p.id]||[]).map(o=>({id:`${p.id}-${o.pid}`,title:tidy(o.title),v:o.v.map(x=>x.map(tidy)),rawi:o.rawi,meter:o.meter,ease:o.ease,muallaqa:false,incomplete:o.incomplete,src:{name:'ويكي مصدر',title:o.pageTitle,url:wsUrl(o.pageTitle),rev:o.rev,date:o.ts.slice(0,10)}}));
 // نصوص مأخوذة من كتب لا من صفحات مستقلة
 const extra=(poet,n,title,v,src,o={})=>{v=v.map(x=>x.map(tidy));const m=o.noMeter?null:detectMeter(v.flat());DB[poet].push({id:`${poet}-x${n}`,title,v,rawi:o.noRawi?null:detectRawi(v.map(x=>x[1]||x[0]))?.rawi??null,meter:m?{id:m.id,share:+m.share.toFixed(2),n:m.tested}:null,ease:o.ease||1,incomplete:!!o.excerpt,src,purpose:o.purpose,form:o.form,featured:o.featured,ctx:o.ctx})};
@@ -42,6 +42,20 @@ const cut=(t,a,b)=>{const i=t.indexOf(a);if(i<0)throw Error('لم أجد: '+a);c
   const h=fs.readFileSync(path.join(ROOT,'content-src/sources/aldiwan-128535.html'),'utf8');const dv=[...h.matchAll(/<div class="poem-line">(.*?)<\/div>/g)].map(m=>[...m[1].matchAll(/<span>(.*?)<\/span>/g)].map(x=>x[1].replace(/<[^>]+>/g,'')));
   extra('ahmadyura',5,'حي الربوع من الكثيب الأبلق',dv,{name:'موقع الديوان',title:'حي الربوع من الكثيب الابلق',url:'https://www.aldiwan.net/poem128535.html',date:'2026-12-05'},{purpose:'الوقوف على الربوع',ease:2});
 }
+// ---------- إصلاح بنية القصائد ----------
+// ١) تصحيحات يدوية موثقة  ٢) ردّ الأشطر المنزاحة  ٣) حذف الأبيات المكررة تكرارًا ناتجًا عن النقل
+const repairs=[];
+for(const[pid,a]of Object.entries(DB))for(const o of a){
+  const c=CORRECTIONS[o.id];
+  if(c){if(c.set)for(const[n,x]of Object.entries(c.set))o.v[n-1]=x;if(c.keep)o.v=o.v.slice(c.keep[0]-1,c.keep[1]);if(c.ctx)o.ctx=[o.ctx,c.ctx].filter(Boolean).join(' ');o.incomplete=true;repairs.push({id:o.id,kind:'تصحيح يدوي',note:c.ctx})}
+  const s=findShift(o.v);if(s){o.v=unshift(o.v,s.j);o.incomplete=true;repairs.push({id:o.id,kind:'ردّ أشطر منزاحة',at:s.j+1})}
+  const key=x=>normalize(x.join(' '));const ks=o.v.map(key);const drop=new Set();
+  // تكرار متجاور، أو كتلة من بيتين فأكثر تتكرر بترتيبها
+  ks.forEach((k,i)=>{if(k.length<9)return;if(i&&ks[i-1]===k){drop.add(i);return}const f=ks.indexOf(k);if(f<i&&(ks[i+1]&&ks[f+1]===ks[i+1]||ks[i-1]&&f&&ks[f-1]===ks[i-1]))drop.add(i)});
+  if(drop.size){o.v=o.v.filter((_,i)=>!drop.has(i));repairs.push({id:o.id,kind:'حذف تكرار ناتج عن النقل',n:drop.size,at:[...drop].map(i=>i+1)})}
+}
+fs.mkdirSync(path.join(ROOT,'docs/review'),{recursive:true});fs.writeFileSync(path.join(ROOT,'docs/review/repairs.json'),JSON.stringify(repairs,null,1));
+console.log('إصلاح البنية:',Object.entries(repairs.reduce((a,r)=>(a[r.kind]=(a[r.kind]||0)+1,a),{})));
 // إحالة إلى بيت من المدوّنة
 const idx={};for(const[p,a]of Object.entries(DB))idx[p]=a.flatMap(o=>o.v.map((x,i)=>({o,i,x,n:normalize(x.join(' '))})));
 const ref=([poet,words],why)=>{const q=normalize(words);const hit=idx[poet]?.filter(e=>e.n.includes(q)).sort((a,b)=>(b.o.curated|0)-(a.o.curated|0)||b.o.v.length-a.o.v.length)[0];if(!hit){warn.push(`${why}: ${poet} «${words}»`);return null}return{poem:hit.o.id,i:hit.i,a:hit.x[0],b:hit.x[1],poet}};
@@ -50,10 +64,11 @@ for(const[poet,q,purpose,feat,nick,mu]of CURATED){const n=normalize(q);const o=D
 const daily=DAILY.map(([p,q,m,vo,b,c])=>{const r=ref([p,q],'بيت اليوم');return r&&{...r,note:{m,vo,b,c}}}).filter(Boolean);
 
 // ---------- الكتب ----------
-const unwiki=t=>t.replace(/<!--.*?-->/gs,'').replace(/<ref[^>]*\/>|<ref.*?<\/ref>/gs,'').replace(/\{\|.*?\|\}/gs,'').replace(/\{\{\s*(صل|ص|صلى الله عليه وسلم)\s*\}\}/g,'ﷺ').replace(/\{\{\s*أبيات\s*\|/g,'\n').replace(/\\\\/g,' ** ').replace(/\{\{[^{}]*\}\}/gs,'').replace(/\{\{[^{}]*\}\}/gs,'').replace(/\}\}/g,'').replace(/\[\[(تصنيف|ملف|File|Category)[^\]]*\]\]/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/'{2,}/g,'').replace(/__[^_\s]+__/g,'').replace(/&nbsp;/g,' ').replace(/&[a-z]+;/g,' ').replace(/[ \t]+/g,' ');
+const unwiki=t=>unwiki0(t).split('\n').map(fixText).join('\n');
+const unwiki0=t=>t.replace(/<!--.*?-->/gs,'').replace(/<ref[^>]*\/>|<ref.*?<\/ref>/gs,'').replace(/\{\|.*?\|\}/gs,'').replace(/\{\{\s*(صل|ص|صلى الله عليه وسلم)\s*\}\}/g,'ﷺ').replace(/\{\{\s*أبيات\s*\|/g,'\n').replace(/\\\\/g,' ** ').replace(/\{\{[^{}]*\}\}/gs,'').replace(/\{\{[^{}]*\}\}/gs,'').replace(/\}\}/g,'').replace(/\[\[(تصنيف|ملف|File|Category)[^\]]*\]\]/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/'{2,}/g,'').replace(/__[^_\s]+__/g,'').replace(/&nbsp;/g,' ').replace(/&[a-z]+;/g,' ').replace(/[ \t]+/g,' ');
 const LEWD=/(^| )[وفبل]?(ال)?(ايري|ايره|فيشه|بظر|بظرها|زبه|زبي|كسها|نيك|ينيك|ناكها|نكتها|فقحه|خصيتيه|قحبه|لواط|لوطي|ضرط|ضرطه|يضرط|سحاق|مابون|حرها|فرجها|منيوك)( |$)/;
 const order=t=>{const O=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];const m=t.match(/الجزء (ال\S+?)(?:\/|$|:| )/);return(m?O.indexOf(m[1])+1:0)*1000+(+(t.match(/\/(\d+)$/)?.[1]||0))};
-const books=[],raw={};
+const books=[],raw={},bookRepairs=[];
 for(const b of BOOKS){const meta={id:b.id,title:b.title,author:b.author,died:b.died,about:b.about,why:b.why,lexicon:!!b.lexicon,chapters:null};
   if(b.src){const pages=JSON.parse(fs.readFileSync(path.join(C,'books',b.src+'.json')));raw[b.id]=pages;
     let ps=pages.filter(p=>unwiki(p.text).trim().length>700&&!/^#تحويل/.test(p.text));ps=ps.map((p,i)=>({p,k:order(p.title)||0,i})).sort((a,z)=>a.k-z.k||a.i-z.i).map(x=>x.p);
@@ -64,6 +79,10 @@ for(const b of BOOKS){const meta={id:b.id,title:b.title,author:b.author,died:b.d
       const parts=[];for(const s of secs){let buf=[],len=0,n=0;const flush=()=>{if(buf.length)parts.push({h:s.h,n:n++,t:buf,len});buf=[];len=0};for(let x of s.t){while(x.length>9000){let c=x.lastIndexOf(' ',6000);buf.push(x.slice(0,c));x=x.slice(c+1);len+=c;if(len>9000)flush()}buf.push(x);len+=x.length;if(len>11000)flush()}flush()}
       const merged=[];for(const s of parts){const L=merged.at(-1);if(L&&L.len+s.len<9000){if(s.h&&s.n===0)L.t.push('# '+s.h);L.t.push(...s.t);L.len+=s.len}else merged.push({h:s.h,n:s.n,t:(s.h&&s.n===0&&base?['# '+s.h]:[]).concat(s.t),len:s.len})}
       merged.forEach((s,i)=>{if(LEWD.test(' '+normalize(s.t.join(' '))+' ')){dropped++;return}const title=[base||s.h,base&&merged.length>1?(s.h&&s.h!==base?s.h:`القسم ${i+1}`):''].filter(Boolean).join(' — ')||`القسم ${i+1}`;ch.push({title:title.slice(0,90),t:s.t,url:wsUrl(p.title)})})}
+    // كتلة فقرات تتكرر بترتيبها داخل الفصل نفسه خطأ نقل: تُحذف النسخة الثانية. والفصل الخالي يُسقط.
+    for(const c of ch){const ks=c.t.map(x=>normalize(x));const drop=new Set();ks.forEach((k,i)=>{if(k.length<40)return;const f=ks.indexOf(k);if(f<0||f>=i)return;if(ks[i+1]&&ks[f+1]===ks[i+1]&&f+1<i||ks[i-1]&&f>0&&ks[f-1]===ks[i-1]&&drop.has(i-1))drop.add(i)});
+      if(drop.size){c.t=c.t.filter((_,i)=>!drop.has(i));bookRepairs.push({book:b.id,chapter:c.title,kind:'حذف فقرات مكررة',n:drop.size})}}
+    for(let i=ch.length-1;i>=0;i--)if(ch[i].t.filter(x=>!x.startsWith('# ')).join('').trim().length<40){bookRepairs.push({book:b.id,chapter:ch[i].title,kind:'إسقاط فصل خالٍ'});ch.splice(i,1)}
     const tc={};ch.forEach(c=>{tc[c.title]=(tc[c.title]||0)+1;if(tc[c.title]>1)c.title+=` (${tc[c.title]})`});
     // ملفات من ~12 فصلًا
     const size=12;for(let i=0;i<ch.length;i+=size)W(`books/${b.id}-${i/size}.json`,ch.slice(i,i+size).map(c=>({t:c.t,u:c.url})));
@@ -101,3 +120,5 @@ const kb=f=>Math.round(fs.statSync(f).size/1024);console.log('catalog',kb(path.j
 for(const b of books)if(b.chapters)console.log(b.id,b.chapters.length,'فصلًا، محذوف',b.dropped,'|',b.chapters.slice(0,3).join(' / '));
 console.log('معلقات:',rows.filter(r=>r[8]&1).map(r=>r[2]+' '+(meterById(r[4])?.name||'؟')+' '+r[5]+' '+r[6]+' '+r[3]).join(' | '));
 console.log(warn.length?'⚠ لم يوجد:\n'+warn.join('\n'):'كل الإحالات وُجدت');
+console.log('تصحيحات آلية:',fixStats);
+fs.writeFileSync(path.join(ROOT,'docs/review/book-repairs.json'),JSON.stringify(bookRepairs,null,1));console.log('إصلاح الكتب:',bookRepairs.length);

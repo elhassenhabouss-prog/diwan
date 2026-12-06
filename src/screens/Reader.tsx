@@ -1,8 +1,8 @@
 // قارئ القصيدة: شطران متوازنان، ولوح للبيت، وحفظ تلقائي للموضع
 import{useEffect,useMemo,useRef,useState,useCallback,memo as memoize}from'react';
 import{ArrowRight,Type,Search,Maximize2,Minimize2,Copy,Share2,Bookmark,BookmarkCheck,StickyNote,Brain,Printer,ExternalLink,ChevronUp,ChevronDown,X,Lightbulb,BookA,Music4,Quote,FileText,Info,Download}from'lucide-react';
-import{poem as poemOf,poemText,era as eraOf,diedShort,noteFor,metas,EASE,FLAG,type Meta,type PoemText}from'../lib/data.ts';
-import{useData,useSettings,setting,put,del,toggleVerse,toggleFav,track,get}from'../lib/store.ts';
+import{LOST,poem as poemOf,poemText,era as eraOf,diedShort,noteFor,metas,EASE,FLAG,type Meta,type PoemText}from'../lib/data.ts';
+import{useData,useSettings,setting,put,del,toggleVerse,toggleFav,track,get,realignSaved}from'../lib/store.ts';
 import{arNum,stripMarks,verses as nVerses,normalize}from'../lib/arabic.ts';
 import{meterById,scanHemistich,symbols,type Foot}from'../lib/arud.ts';
 import{highlight}from'../lib/find.ts';
@@ -20,7 +20,7 @@ const Verse=memoize(function Verse({v,i,tash,q,sel,saved,noted,gloss,onOpen}:{v:
   const solo=!v[1];
   return<div className={`v${solo?' solo':''}${sel?' sel':''}`} data-i={i} id={`v${i+1}`} role="button" tabIndex={0} aria-label={`البيت ${i+1}`} onClick={()=>onOpen(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onOpen(i)}}}>
     <span className="n">{arNum(i+1)}</span>
-    <span className="a"><Hemi t={show(v[0],tash)} q={q}/></span>
+    {v[0]===LOST?<span className="a lost" title="لم يرد هذا الشطر في المصدر، فتركناه ولم نكمله">{LOST}</span>:<span className="a"><Hemi t={show(v[0],tash)} q={q}/></span>}
     {!solo&&<span className="b"><Hemi t={show(v[1],tash)} q={q}/></span>}
     <span className="mk">{saved&&<Bookmark aria-label="محفوظ"/>}{noted&&<StickyNote aria-label="عليه تعليق"/>}</span>
     {gloss&&<span className="gloss" onClick={e=>e.stopPropagation()}>{gloss}</span>}
@@ -74,7 +74,7 @@ function VersePanel({m,t,i,onClose,onNav}:{m:Meta;t:PoemText;i:number;onClose:()
     <div className="blk"><h4><BookA/>ابحث عن كلمة في مختار الصحاح</h4><div className="vocab">{words.map(w=><button key={w} onClick={()=>go(`lexicon?q=${encodeURIComponent(wordKey(w))}`)}>{stripMarks(w)}</button>)}</div></div>
     <div className="blk"><h4><Music4/>التقطيع العروضي</h4>
       {m.meter?<><p className="small muted" style={{marginBottom:10}}>بحر القصيدة {meterById(m.meter)!.name} (محسوب آليًا). التقطيع الآتي آلي أيضًا: (/) متحرك و(٥) ساكن.</p>
-        <div className="stack"><Scan h={v[0]} meter={m.meter}/>{v[1]&&<Scan h={v[1]} meter={m.meter}/>}</div></>
+        <div className="stack">{v[0]!==LOST&&<Scan h={v[0]} meter={m.meter}/>}{v[1]&&<Scan h={v[1]} meter={m.meter}/>}</div></>
         :<p className="small muted">لم يُحدَّد بحر هذه القصيدة: النص غير مضبوط بالشكل ضبطًا كافيًا للجزم، فلا نعرض تقطيعًا.</p>}
     </div>
     <div className="blk"><h4><StickyNote/>تعليقك على البيت</h4><textarea className="textarea" rows={3} value={draft} onChange={e=>saveNote(e.target.value)} placeholder="يُحفظ تلقائيًا على جهازك…"/></div>
@@ -94,6 +94,8 @@ function Body({m,t}:{m:Meta;t:PoemText}){
   const pnote=useData(d=>d.notes[m.id]?.text??'');
   const e=eraOf(m.poet.era)!,meter=meterById(m.meter);
   const tash=s.tashkeel,bg=s.bg==='auto'?undefined:s.bg;
+  // الأبيات المحفوظة قبل إصلاح ترتيب الأشطر تُربط بمواضعها الجديدة
+  useEffect(()=>realignSaved(m.id,t.v),[m.id,t]);
   // الانتقال إلى بيت: من الرابط أو من آخر موضع محفوظ
   useEffect(()=>{
     const want=+(qs.get('v')||0);const prog=get().progress[m.id];
@@ -185,6 +187,7 @@ function Body({m,t}:{m:Meta;t:PoemText}){
           {t.src.rev?<><dt>المراجعة</dt><dd>رقم {t.src.rev}{t.src.date?`، بتاريخ ${t.src.date}`:''}</dd></>:null}
           <dt>الرواية</dt><dd>كما وردت في المصدر، دون تغيير في اللفظ.</dd>
           <dt>حالة التحقق</dt><dd>نص منقول من مصدر مفتوح، ولم يُقابَل بطبعة محققة.</dd>
+          {t.ctx&&<><dt>ملاحظة</dt><dd>{t.ctx}</dd></>}
           <dt>البحر والروي</dt><dd>محسوبان آليًا من ضبط النص{meter?`؛ اطّرد ${meter.name} في ${arNum(Math.round(m.share*100))}٪ من ${arNum(m.tested)} شطرًا`:''}.</dd>
         </dl>
       </div>

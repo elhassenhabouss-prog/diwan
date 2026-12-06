@@ -52,7 +52,11 @@ export function file<T>(f:string):Promise<T>{
   if(!p){p=getJSON<T>(contentUrl(f));cache.set(f,p);p.catch(()=>cache.delete(f))}
   return p;
 }
-export const poetTexts=(poetId:string)=>file<Record<string,PoemText>>(`poems/${poetId}.json`);
+/** علامة الشطر الساقط في المصدر: نعرضها صراحةً ولا نكمل الشطر من عندنا */
+export const LOST='…… شطر ساقط ……';
+const lostCache=new WeakSet<object>();
+const markLost=(d:Record<string,PoemText>)=>{if(!lostCache.has(d)){for(const t of Object.values(d))for(const x of t.v)if(!x[0].trim()&&x[1])x[0]=LOST;lostCache.add(d)}return d};
+export const poetTexts=(poetId:string)=>file<Record<string,PoemText>>(`poems/${poetId}.json`).then(markLost);
 export const poemText=async(id:string)=>{const m=poem(id);if(!m)throw new Error('القصيدة غير موجودة في الفهرس.');const t=(await poetTexts(m.poet.id))[id];if(!t)throw new Error('نص القصيدة غير موجود.');return t};
 export const bookChunk=(b:Book,ch:number)=>file<Chapter[]>(`books/${b.id}-${Math.floor(ch/b.chunk!)}.json`);
 

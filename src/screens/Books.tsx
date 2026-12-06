@@ -2,7 +2,7 @@ import{useEffect,useRef,useState}from'react';
 import{BookOpen,ExternalLink,FileUp,Trash2,ChevronRight,ChevronLeft,List,FileText,ZoomIn,ZoomOut,ArrowRight,BookMarked,Check}from'lucide-react';
 import{cat,book as bookOf,bookChunk,type Book,type Chapter}from'../lib/data.ts';
 import{arNum,normalize}from'../lib/arabic.ts';
-import{useData,put,patch,del,pdfPut,pdfGet,pdfDel,persistent,track,get}from'../lib/store.ts';
+import{useData,put,patch,del,pdfPut,pdfGet,pdfDel,persistent,track,get,setting,useSettings}from'../lib/store.ts';
 import type{BookState}from'../lib/schema.ts';
 import{useRoute,go,back,setQuery}from'../lib/router.ts';
 import{A,Crumbs,Cover,Empty,Loading,ErrorBox,NoteBox,FavBtn,Sheet,toast,confirm,useTitle,useAsync}from'../ui/kit.tsx';
@@ -71,7 +71,7 @@ function BookPage({id}:{id:string}){
         <p className="prose" style={{marginTop:14}}>{b.about}</p>
         <p className="prose" style={{marginTop:8,color:'var(--ink2)'}}><b className="gold" style={{fontFamily:'var(--f-ui)',fontSize:14}}>أهميته: </b>{b.why}</p>
         <div className="row-flex" style={{marginTop:20}}>
-          {b.chapters&&<A to={`read/${id}/${st?.ch??0}`} className="btn primary"><BookOpen/>{st&&st.ch>0?`تابع: ${chName(b,st.ch)}`:'ابدأ القراءة'}</A>}
+          {b.chapters&&<A to={`read/${id}/${st?.ch??0}`} className="btn primary" style={{maxWidth:'100%'}} title={st&&st.ch>0?chName(b,st.ch):undefined}><BookOpen/><span style={{overflow:'hidden',textOverflow:'ellipsis',minWidth:0}}>{st&&st.ch>0?`تابع: ${chName(b,st.ch)}`:'ابدأ القراءة'}</span></A>}
           <select className="select" style={{width:'auto'}} value={st?.status||''} onChange={e=>setStatus(id,(e.target.value||null) as BookState['status']|null)} aria-label="حالة القراءة"><option value="">أضف إلى قائمتي…</option>{Object.entries(STATUS).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
           <FavBtn kind="book" id={id}/>
         </div>
@@ -106,6 +106,9 @@ function ReadBook({id,ch}:{id:string;ch:number}){
   const st=useAsync(async()=>{if(!b?.chapters)throw new Error('هذا الكتاب لا يُقرأ في التطبيق.');const c=await bookChunk(b,ch);return c[ch%b.chunk!] as Chapter|undefined},[id,ch]);
   const[toc,setToc]=useState(false);
   const state=useData(d=>d.books[id]);
+  const scale=useSettings().scale,zoom=(d:number)=>setting('scale',Math.min(1.6,Math.max(.8,+(scale+d).toFixed(2))));
+  // لوحة المفاتيح: السهم الأيسر للفصل التالي والأيمن للسابق (اتجاه الكتابة العربية)
+  useEffect(()=>{const n=b?.chapters?.length??0;const on=(e:KeyboardEvent)=>{if(e.altKey||e.ctrlKey||e.metaKey||(e.target as HTMLElement).closest?.('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowLeft'&&ch<n-1)go(`read/${id}/${ch+1}`);else if(e.key==='ArrowRight'&&ch>0)go(`read/${id}/${ch-1}`)};addEventListener('keydown',on);return()=>removeEventListener('keydown',on)},[id,ch,b]);
   useEffect(()=>{
     if(!b?.chapters||!st.data)return;
     const prev=get().books[id];
@@ -124,6 +127,8 @@ function ReadBook({id,ch}:{id:string;ch:number}){
       <div className="ttl" style={{opacity:1}}>{b.title} · <span className="muted" style={{fontWeight:400}}>{chName(b,ch)}</span></div>
       <span className="spacer"/>
       <span className="small muted">{arNum(ch+1)} / {arNum(n)}</span>
+      <button className="ib" onClick={()=>zoom(-.1)} disabled={scale<=.8} aria-label="تصغير الخط" title="تصغير الخط"><ZoomOut/></button>
+      <button className="ib" onClick={()=>zoom(.1)} disabled={scale>=1.6} aria-label="تكبير الخط" title="تكبير الخط"><ZoomIn/></button>
       <button className="ib" onClick={()=>setToc(true)} aria-label="الفهرس" title="الفهرس"><List/></button>
       <i className="prog" style={{width:`${(ch+1)/n*100}%`}}/>
     </div></div>
